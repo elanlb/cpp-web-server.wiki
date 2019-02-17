@@ -25,7 +25,7 @@ Set up directories
 - `$ sudo nano sites-available/000-default.conf`
   - change `DocumentRoot /var/www` to `DocumentRoot /home/elan/project-manager/web`
 - `$ sudo nano conf-available/serve-cgi-bin.conf`
-  - change `ScriptAlias /cgi-bin/ /usr/lib/cgi-bin/` to `ScriptAlias /cgi-bin/ /home/elan/project-manager/cgi`
+  - change `ScriptAlias /cgi-bin/ /usr/lib/cgi-bin/` to `ScriptAlias /cgi-bin/ /home/elan/project-manager/cgi-bin`
 
 Reload Apache
 - `$ systemctl reload apache2` and enter password
