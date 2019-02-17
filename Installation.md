@@ -38,5 +38,5 @@ Set up accounts
 - `$ sudo -u postgres createdb project-manager`
 - `$ sudo -u postgres createuser [username]`
 - `$ sudo -u postgres psql`
-- `psql=# grant all privileges on database project-manager to [username];` (make sure you add the semicolon)
+- `psql=# grant all privileges on database project-manager to [username];` (don't forget the semicolon)
 - `psql=# \q`
