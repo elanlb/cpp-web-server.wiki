@@ -11,8 +11,8 @@ Clone repo
 
 ### Webserver setup
 Install Apache
-- `$ sudo apt-get update`
-- `$ sudo apt-get install apache2`
+- `$ sudo apt update`
+- `$ sudo apt install apache2`
 
 Enable CGI
 - `$ sudo a2enconf serve-cgi-bin`
@@ -32,11 +32,22 @@ Reload Apache
 
 ### Database setup
 Install database
-- `$ sudo apt-get install postgresql-10`
+- `$ sudo apt install postgresql-10`
 
-Set up accounts
+Install libpqxx
+- `$ ﻿﻿sudo apt install libpqxx-dev`
+
+Set up database
 - `$ sudo -u postgres createdb project-manager`
-- `$ sudo -u postgres createuser [username]`
-- `$ sudo -u postgres psql`
-- `psql=# grant all privileges on database project-manager to [username];` (don't forget the semicolon)
+- `$ sudo -u postgres createuser cgi`
+- `$ sudo -u postgres psql -d project-manager`
+- `psql=# ALTER ROLE cgi WITH ENCRYPTED PASSWORD 'password';` (this should stay as password because that is what is used by the application)
 - `psql=# \q`
+
+Set up data
+- `$ cd ~/project-manager/utilities`
+- `$ sudo -u postgres psql -d project-manager -f setup.sql` (more information can be found on the [Database Structure](https://github.com/elanlb/project-manager/wiki/Database-Structure) page)
+
+### Miscelaneous utilities
+Install Crypto++
+- `$ sudo apt install libcrypto++-dev`
