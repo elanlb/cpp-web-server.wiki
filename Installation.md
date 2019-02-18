@@ -52,3 +52,6 @@ Set up data
 ### Miscelaneous utilities
 Install Crypto++
 - `$ sudo apt install libcrypto++-dev`
+
+Install spdlog
+- `$ sudo apt install libspdlog-dev`
