@@ -7,7 +7,7 @@ Follow the steps in order and your installation should work.
 
 ### Add project
 Clone repo
-- `$ git clone https://github.com`
+- `$ git clone https://github.com/elanlb/project-manager`
 
 ### Webserver setup
 Install Apache
@@ -25,7 +25,8 @@ Set up directories
 - `$ sudo nano sites-available/000-default.conf`
   - change `DocumentRoot /var/www` to `DocumentRoot /home/elan/project-manager/web`
 - `$ sudo nano conf-available/serve-cgi-bin.conf`
-  - change `ScriptAlias /cgi-bin/ /usr/lib/cgi-bin/` to `ScriptAlias /cgi-bin/ /home/elan/project-manager/cgi-bin`
+  - change `ScriptAlias /cgi-bin/ /usr/lib/cgi-bin/` to `ScriptAlias /cgi-bin /home/elan/project-manager/cgi-bin`
+  - change `<Directory "...` to `<Directory "/home/elan/project-manager/cgi-bin">`
 
 Reload Apache
 - `$ systemctl reload apache2` and enter password
