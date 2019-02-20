@@ -39,15 +39,8 @@ Install libpqxx
 - `$ ﻿﻿sudo apt install libpqxx-dev`
 
 Set up database
-- `$ sudo -u postgres createdb cpp-web-server`
-- `$ sudo -u postgres createuser cgi`
-- `$ sudo -u postgres psql -d cpp-web-server`
-- `psql=# ALTER ROLE cgi WITH ENCRYPTED PASSWORD 'password';` (this should stay as password because that is what is used by the application)
-- `psql=# \q`
-
-Set up data
 - `$ cd ~/cpp-web-server/utilities`
-- `$ sudo -u postgres psql -d cpp-web-server -f setup.sql` (more information can be found on the [Database Structure](https://github.com/elanlb/cpp-web-server/wiki/Database-Structure) page)
+- `$ sudo -u postgres psql -f setup.sql` (more information can be found on the [Database Structure](https://github.com/elanlb/cpp-web-server/wiki/Database-Structure) page)
 
 ### Miscelaneous utilities
 Install spdlog
