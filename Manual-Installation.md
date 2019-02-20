@@ -7,7 +7,7 @@ Follow the steps in order and your installation should work.
 
 ### Add project
 Clone repo
-- `$ git clone https://github.com/elanlb/project-manager`
+- `$ git clone https://github.com/elanlb/cpp-web-server`
 
 ### Webserver setup
 Install Apache
@@ -21,12 +21,12 @@ Enable CGI
 Set up directories
 - `$ cd /etc/apache2`
 - `$ sudo nano apache2.conf`
-  - change `<Directory /var/www>` to `<Directory /home/elan/project-manager/web>`
+  - change `<Directory /var/www>` to `<Directory /home/elan/cpp-web-server/web>`
 - `$ sudo nano sites-available/000-default.conf`
-  - change `DocumentRoot /var/www` to `DocumentRoot /home/elan/project-manager/web`
+  - change `DocumentRoot /var/www` to `DocumentRoot /home/elan/cpp-web-server/web`
 - `$ sudo nano conf-available/serve-cgi-bin.conf`
-  - change `ScriptAlias /cgi-bin/ /usr/lib/cgi-bin/` to `ScriptAlias /cgi-bin /home/elan/project-manager/cgi-bin`
-  - change `<Directory "...` to `<Directory "/home/elan/project-manager/cgi-bin">`
+  - change `ScriptAlias /cgi-bin/ /usr/lib/cgi-bin/` to `ScriptAlias /cgi-bin /home/elan/cpp-web-server/cgi-bin`
+  - change `<Directory "...` to `<Directory "/home/elan/cpp-web-server/cgi-bin">`
 
 Reload Apache
 - `$ systemctl reload apache2` and enter password
@@ -39,19 +39,16 @@ Install libpqxx
 - `$ ﻿﻿sudo apt install libpqxx-dev`
 
 Set up database
-- `$ sudo -u postgres createdb project-manager`
+- `$ sudo -u postgres createdb cpp-web-server`
 - `$ sudo -u postgres createuser cgi`
-- `$ sudo -u postgres psql -d project-manager`
+- `$ sudo -u postgres psql -d cpp-web-server`
 - `psql=# ALTER ROLE cgi WITH ENCRYPTED PASSWORD 'password';` (this should stay as password because that is what is used by the application)
 - `psql=# \q`
 
 Set up data
-- `$ cd ~/project-manager/utilities`
-- `$ sudo -u postgres psql -d project-manager -f setup.sql` (more information can be found on the [Database Structure](https://github.com/elanlb/project-manager/wiki/Database-Structure) page)
+- `$ cd ~/cpp-web-server/utilities`
+- `$ sudo -u postgres psql -d cpp-web-server -f setup.sql` (more information can be found on the [Database Structure](https://github.com/elanlb/cpp-web-server/wiki/Database-Structure) page)
 
 ### Miscelaneous utilities
-Install Crypto++
-- `$ sudo apt install libcrypto++-dev`
-
 Install spdlog
 - `$ sudo apt install libspdlog-dev`
