@@ -21,12 +21,12 @@ Enable CGI
 Set up directories
 - `$ cd /etc/apache2`
 - `$ sudo nano apache2.conf`
-  - change `<Directory /var/www>` to `<Directory /home/elan/cpp-web-server/web>`
+  - change `<Directory /var/www>` to `<Directory /home/username/cpp-web-server/web>`
 - `$ sudo nano sites-available/000-default.conf`
-  - change `DocumentRoot /var/www` to `DocumentRoot /home/elan/cpp-web-server/web`
+  - change `DocumentRoot /var/www` to `DocumentRoot /home/username/cpp-web-server/web`
 - `$ sudo nano conf-available/serve-cgi-bin.conf`
-  - change `ScriptAlias /cgi-bin/ /usr/lib/cgi-bin/` to `ScriptAlias /cgi-bin /home/elan/cpp-web-server/cgi-bin`
-  - change `<Directory "...` to `<Directory "/home/elan/cpp-web-server/cgi-bin">`
+  - change `ScriptAlias /cgi-bin/ /usr/lib/cgi-bin/` to `ScriptAlias /cgi-bin /home/username/cpp-web-server/cgi-bin`
+  - change `<Directory "...` to `<Directory "/home/username/cpp-web-server/cgi-bin">`
 
 Reload Apache
 - `$ systemctl reload apache2` and enter password
