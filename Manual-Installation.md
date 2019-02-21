@@ -46,3 +46,8 @@ Set up database
 ### Miscelaneous utilities
 Install spdlog
 - `$ sudo apt install libspdlog-dev`
+
+### Build
+
+Set permissions
+- `$ chmod o+w ~/cpp-web-server/logs/cgi-log.txt`
