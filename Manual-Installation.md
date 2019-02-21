@@ -40,7 +40,7 @@ Install libpqxx
 
 Set up database
 - `$ cd ~/cpp-web-server/utilities`
-- `$ sudo -u postgres createdb cpp-project-manager`
+- `$ sudo -u postgres createdb cpp-web-server`
 - `$ sudo -u postgres psql -d cpp-web-server -f setup.sql` (more information can be found on the [Database Structure](https://github.com/elanlb/cpp-web-server/wiki/Database-Structure) page)
 
 ### Miscelaneous utilities
